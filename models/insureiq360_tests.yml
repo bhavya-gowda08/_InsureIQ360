@@ -1,0 +1,58 @@
+﻿version: 2
+
+models:
+  - name: claim_summary
+    columns:
+      - name: status
+        tests:
+          - not_null
+          - unique
+
+  - name: payment_summary
+    columns:
+      - name: status
+        tests:
+          - not_null
+          - unique
+
+  - name: repair_summary
+    columns:
+      - name: total_repairs
+        tests:
+          - not_null
+
+  - name: claim_customer_analysis
+    columns:
+      - name: claim_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+      - name: policy_id
+        tests:
+          - not_null
+
+  - name: product_performance
+    columns:
+      - name: product
+        tests:
+          - not_null
+          - unique
+
+  - name: risk_summary
+    columns:
+      - name: risk_category
+        tests:
+          - not_null
+          - unique
+      - name: total_claims
+        tests:
+          - not_null
+      - name: total_claimed_amount
+        tests:
+          - not_null
+      - name: average_claim_amount
+        tests:
+          - not_null

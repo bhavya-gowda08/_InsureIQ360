@@ -1,0 +1,44 @@
+﻿services:
+  backend:
+    image: insureiq360-backend:latest
+    container_name: insureiq360-backend
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    image: insureiq360-frontend:latest
+    container_name: insureiq360-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  streaming-writer:
+    image: insureiq360-streaming:latest
+    container_name: insureiq360-streaming-writer
+    command: ["python", "-u", "-m", "streaming.databricks_writer"]
+    env_file:
+      - .env
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: insureiq360-kafka:29092
+    restart: unless-stopped
+
+  medallion-processor:
+    image: insureiq360-streaming:latest
+    container_name: insureiq360-medallion-processor
+    command: ["python", "-u", "-m", "streaming.bronze_to_silver_gold"]
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  producer:
+    image: insureiq360-streaming:latest
+    command: ["python", "-u", "-m", "streaming.producer"]
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: insureiq360-kafka:29092
+    profiles:
+      - tools

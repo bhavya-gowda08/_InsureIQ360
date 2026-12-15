@@ -1,0 +1,35 @@
+# dbt generated files
+target/
+dbt_packages/
+logs/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Airflow
+airflow/logs/
+
+# Kafka generated data
+kafka/kafka-logs-backup/
+
+# Testing and cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE
+.vscode/
+.idea/
