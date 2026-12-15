@@ -1,4 +1,4 @@
-docker compose -f airflow\docker-compose.yml up -d --build --force-recreate airflowFROM python:3.11-slim
+FROM python:3.11-slim
 
 WORKDIR /app
 
